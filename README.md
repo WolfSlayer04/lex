@@ -1,16 +1,30 @@
-# React + Vite
+# LexConecta - Plataforma de Contratación Legal (Mérida, Yucatán)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+LexConecta es una aplicación web dinámica e interconectada diseñada para facilitar la búsqueda, contratación y comunicación entre clientes y abogados en Mérida, Yucatán.
 
-Currently, two official plugins are available:
+## Funcionalidades Principales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 1. Flujo completo de Contratación Legal
+*   **Lado Cliente:** Los usuarios pueden explorar un directorio de abogados, ver perfiles detallados y solicitar consultas. El proceso de solicitud está guiado e incluye detalles del caso (tipo de problema jurídico, presupuesto, urgencia).
+*   **Lado Abogado:** Los abogados reciben notificaciones en tiempo real en su bandeja de "Nuevas Solicitudes". Pueden revisar los detalles del caso y decidir si **Aceptar** (especificando una tarifa inicial y mensaje introductorio) o **Rechazar** (proporcionando un motivo para el cliente).
 
-## React Compiler
+### 2. Sistema de Expedientes Centralizados (Mis Casos)
+*   Una vez que un abogado acepta una solicitud, esta pasa al estado de **"En Proceso"**.
+*   Se crea un registro tanto en el panel de **"Mis Casos"** del abogado como en **"Mis Solicitudes"** del cliente, manteniendo sincronización en tiempo real.
+*   Al concluir el trámite, el abogado puede marcar el caso como finalizado, actualizando el estado inmediatamente para el cliente.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 3. Chat y Mensajería Instantánea Integrada
+*   Por cada solicitud enviada a un abogado, se genera automáticamente un canal de comunicación directo.
+*   Clientes y abogados pueden intercambiar mensajes, los cuales quedan almacenados en un historial estructurado.
+*   El sistema calcula y muestra indicadores de **Mensajes no leídos** en las barras de navegación de ambos usuarios para mantener una comunicación fluida.
 
-## Expanding the ESLint configuration
+### 4. Interfaz Continua y Consistente
+*   Paneles protegidos para cada tipo de usuario (`/abogado/*` y `/cliente/*`) utilizando un diseño unificado y premium (`<DashboardSidebar />`).
+*   Navegación intuitiva que mantiene la información clave del perfil siempre visible en pantallas amplias.
+*   Métricas en los tableros principales calculadas dinámicamente según la interacción en la plataforma (ej. % de Respuesta Rápida según el historial de chat).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Arquitectura Técnica
+
+La aplicación utiliza un flujo simulado sin backend, almacenando toda la información centralizada a través de un store basado en memoria persistente (`localStorage` - `src/utils/store.js`).
+
+Esta estructura permite probar la interacción en ciclo completo (Cliente -> Abogado -> Cliente) preparándola idealmente para una rápida migración a bases de datos relacionales o de documentos reales (como Firebase o Supabase).
